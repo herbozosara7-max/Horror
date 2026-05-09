@@ -1,0 +1,24 @@
+local camaraActual = game.Workspace.CurrentCamera
+local puntosCamara = game.Workspace.PuntosCamaras -- Partes donde se ubican los lentes
+local monstruo = game.Workspace.Monstruo -- Tu modelo de enemigo
+
+local function verCamara(nombreCamara)
+    local puntoC = puntosCamara:FindFirstChild(nombreCamara)
+    if puntoC then
+        camaraActual.CameraType = Enum.CameraType.Scriptable
+        camaraActual.CFrame = puntoC.CFrame
+        
+        -- Lógica de detección: ¿El monstruo está frente a esta cámara?
+        -- Si la cámara que activas es la misma donde está el monstruo:
+        if (monstruo.Position - puntoC.Position).Magnitude < 15 then
+            monstruo:SetAttribute("EstaSiendoVisto", true)
+        else
+            monstruo:SetAttribute("EstaSiendoVisto", false)
+        end
+    end
+end
+
+-- Ejemplo al presionar un botón de la pantalla
+script.Parent.BotonCam1.MouseButton1Click:Connect(function()
+    verCamara("CamaraEntrada")
+end)
